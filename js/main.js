@@ -148,7 +148,14 @@ function toggleBookmark(itemId, element) {
 }
 
 function initCalculatorLogic() {
-    mainContent.addEventListener('click', (e) => {
+    // Get the main content area here to ensure correct scope
+    const mainContentArea = document.getElementById('main-content');
+    if (!mainContentArea) {
+        console.error('Calculator logic cannot be initialized: main-content element not found.');
+        return;
+    }
+
+    mainContentArea.addEventListener('click', (e) => {
         if (e.target.matches('.calc-btn')) {
             const key = e.target.dataset.key;
             const display = document.getElementById('calc-display');

@@ -96,8 +96,25 @@ function renderTopicScreen(topic, data, filter = 'articles') {
     if (items.length > 0) {
         items.forEach(item => {
             const isBookmarked = bookmarks.includes(item.id) ? 'bookmarked' : '';
+            let cardOnClickAction;
+
+            if (filter === 'tools' && item.id === 'calculator') {
+                // Special case for the calculator tool
+                cardOnClickAction = `navigateTo('calculator')`;
+            } else if (filter === 'tools' && item.id === 'rules-calculator') {
+                // Placeholder for another potential tool - assuming it might also be a special case
+                // For now, let's make it go to a generic content page or alert.
+                // If it had its own renderer, it would be like the calculator.
+                // cardOnClickAction = `navigateTo('rulesCalculatorScreen')`; // If it had a dedicated screen
+                cardOnClickAction = `alert('Rules Calculator tool page not yet implemented.');`; // Or a simple alert
+            }
+            else {
+                // Default action for articles, experiments, provements, and other tools
+                cardOnClickAction = `navigateTo('content', { topic: '${topic}', type: '${filter}', id: '${item.id}' })`;
+            }
+
             cardsHtml += `
-            <div class="card" onclick="navigateTo('content', { topic: '${topic}', type: '${filter}', id: '${item.id}' })">
+            <div class="card" onclick="${cardOnClickAction}">
                 <span class="bookmark-icon ${isBookmarked}" onclick="event.stopPropagation(); toggleBookmark('${item.id}', this)">${isBookmarked ? '★' : '☆'}</span>
                 <h3>${item.title}</h3>
             </div>`;
